@@ -1,0 +1,8 @@
+﻿"source_row","collection_id","asset_type","row_class","map_group","availability","note"
+"1","2004629241","full_resolution_scan_jp2","独立地图","coast_survey_related","downloaded","LOC representative; full-resolution scan available"
+"2","2004629241","master_tiff","失败请求","coast_survey_related","aborted","Failed master request; adds no map"
+"3","2004629241","overview","原图衍生件","coast_survey_related","downloaded","LOC overview derivative; adds no map"
+"4","2004629241","shoreline_detail","原图衍生件","coast_survey_related","downloaded","LOC shoreline derivative; adds no map"
+"5","510d47da-ef96-a3d9-e040-e00a18064a99","overview_2560","失败请求","blunt_1844","failed_timeout","Failed Blunt preview request; adds no map"
+"6","510d47da-ef96-a3d9-e040-e00a18064a99","overview_760","独立地图","blunt_1844","preview_only","Independent Blunt product; representative row is preview only, itself a derivative image"
+"7","666dd104-c644-36ce-e040-e00a180623a1","overview_2560","相关版本","coast_survey_related","preview_only","Related Coast Survey version; edition relationship unresolved; preview is derivative; not counted as an extra independent family"

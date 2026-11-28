@@ -1,0 +1,354 @@
+﻿{
+    "item":  {
+                 "_version_":  1863820397478150144,
+                 "access_restricted":  false,
+                 "aka":  [
+                             "http://lccn.loc.gov/2004629241",
+                             "http://www.loc.gov/item/2004629241/",
+                             "https://search.catalog.loc.gov/instances/1c1c06a7-5def-5329-8453-70ded6776c14",
+                             "https://hdl.loc.gov/loc.gmd/g3804n.ct001258",
+                             "http://www.loc.gov/resource/g3804n.ct001258/"
+                         ],
+                 "call_number":  [
+                                     "G3802.N4P5 1845 .U48"
+                                 ],
+                 "campaigns":  [
+
+                               ],
+                 "contributor_names":  [
+                                           "Hassler, F. R. (Ferdinand Rudolph), 1770-1843",
+                                           "Bache, A. D. (Alexander Dallas), 1806-1867"
+                                       ],
+                 "contributors":  [
+                                      {
+                                          "bache, a. d. (alexander dallas)":  "https://www.loc.gov/search/?fa=contributor:bache,+a.+d.+%28alexander+dallas%29\u0026fo=json"
+                                      },
+                                      {
+                                          "hassler, f. r. (ferdinand rudolph)":  "https://www.loc.gov/search/?fa=contributor:hassler,+f.+r.+%28ferdinand+rudolph%29\u0026fo=json"
+                                      }
+                                  ],
+                 "control_number":  "",
+                 "created_published":  [
+                                           "Washington, D.C. : United States Coast Survey, 1845"
+                                       ],
+                 "date":  "1845",
+                 "dates":  [
+                               {
+                                   "1845":  "https://www.loc.gov/search/?dates=1845/1845\u0026fo=json"
+                               }
+                           ],
+                 "description":  [
+                                     "Relief shown by hachures. Depths shown by soundings. Includes text, table of currents, notes, and 4 coastal panoramas. Copy 1 mounted on cloth. Available also through the Library of Congress Web site as a raster image."
+                                 ],
+                 "digital_id":  [
+                                    "http://hdl.loc.gov/loc.gmd/g3804n.ct001258"
+                                ],
+                 "digitized":  true,
+                 "display_offsite":  true,
+                 "extract_timestamp":  "2026-04-29T15:39:00.333Z",
+                 "extract_urls":  [
+                                      "http://lccn.loc.gov/2004629241#gmd.mar",
+                                      "http://lccn.loc.gov/2004629241#catalog-split-14"
+                                  ],
+                 "format":  [
+                                {
+                                    "map":  "https://www.loc.gov/search/?fa=original_format:map\u0026fo=json"
+                                }
+                            ],
+                 "genre":  [
+                               "Maps"
+                           ],
+                 "group":  [
+                               "gmd.mar",
+                               "catalog-split-14",
+                               "catalog",
+                               "general-maps",
+                               "main-catalog-split-14"
+                           ],
+                 "hassegments":  false,
+                 "id":  "http://www.loc.gov/item/2004629241/",
+                 "iiif_manifest_url":  "https://www.loc.gov/item/2004629241/manifest.json",
+                 "image_url":  [
+                                   "https://tile.loc.gov/storage-services/service/gmd/gmd380/g3804/g3804n/ct001258.gif",
+                                   "https://tile.loc.gov/storage-services/service/gmd/gmd380/g3804/g3804n/ct001258.gif#h=150\u0026w=210",
+                                   "https://tile.loc.gov/image-services/iiif/service:gmd:gmd380:g3804:g3804n:ct001258/full/pct:12.5/0/default.jpg#h=943\u0026w=1322",
+                                   "https://tile.loc.gov/image-services/iiif/service:gmd:gmd380:g3804:g3804n:ct001258/full/pct:25/0/default.jpg#h=1886\u0026w=2645"
+                               ],
+                 "index":  1,
+                 "item":  {
+                              "call_number":  [
+                                                  "G3802.N4P5 1845 .U48"
+                                              ],
+                              "contributors":  [
+                                                   "Hassler, F. R. (Ferdinand Rudolph), 1770-1843",
+                                                   "Bache, A. D. (Alexander Dallas), 1806-1867"
+                                               ],
+                              "created_published":  [
+                                                        "Washington, D.C. : United States Coast Survey, 1845"
+                                                    ],
+                              "date":  "1845",
+                              "digital_id":  [
+                                                 "http://hdl.loc.gov/loc.gmd/g3804n.ct001258"
+                                             ],
+                              "format":  [
+                                             "cartographic"
+                                         ],
+                              "genre":  [
+                                            "Maps"
+                                        ],
+                              "language":  [
+                                               "eng"
+                                           ],
+                              "location":  [
+                                               "New York (State)--New York Bay",
+                                               "New York Region"
+                                           ],
+                              "medium":  [
+                                             "1 map ; 59 x 86 cm."
+                                         ],
+                              "notes":  [
+                                            "Relief shown by hachures. Depths shown by soundings.",
+                                            "Includes text, table of currents, notes, and 4 coastal panoramas.",
+                                            "Copy 1 mounted on cloth.",
+                                            "Available also through the Library of Congress Web site as a raster image."
+                                        ],
+                              "repository":  [
+                                                 "Library of Congress Geography and Map Division Washington, D.C. 20540-4650 USA dcu"
+                                             ],
+                              "subjects":  [
+                                               "Nautical charts--New York (State)--New York Bay",
+                                               "New York Region--Maps",
+                                               "United States--New York (State)"
+                                           ],
+                              "title":  "Map of New-York Bay and Harbor and the environs"
+                          },
+                 "language":  [
+                                  "english"
+                              ],
+                 "languages":  [
+                                   {
+                                       "english":  "https://www.loc.gov/search/?fa=language:english\u0026fo=json"
+                                   }
+                               ],
+                 "library_of_congress_control_number":  "2004629241",
+                 "location":  [
+                                  "new york (state)",
+                                  "new york region",
+                                  "united states",
+                                  "new york",
+                                  "new york bay"
+                              ],
+                 "location_country":  [
+                                          "united states"
+                                      ],
+                 "location_state":  [
+                                        "new york (state)"
+                                    ],
+                 "locations":  [
+                                   {
+                                       "new york":  "https://www.loc.gov/search/?fa=location:new+york\u0026fo=json"
+                                   },
+                                   {
+                                       "new york (state)":  "https://www.loc.gov/search/?fa=location:new+york+%28state%29\u0026fo=json"
+                                   },
+                                   {
+                                       "new york bay":  "https://www.loc.gov/search/?fa=location:new+york+bay\u0026fo=json"
+                                   },
+                                   {
+                                       "new york region":  "https://www.loc.gov/search/?fa=location:new+york+region\u0026fo=json"
+                                   },
+                                   {
+                                       "united states":  "https://www.loc.gov/search/?fa=location:united+states\u0026fo=json"
+                                   }
+                               ],
+                 "locations_country":  [
+                                           {
+                                               "united states":  "https://www.loc.gov/search/?fa=location_country:united+states\u0026fo=json"
+                                           }
+                                       ],
+                 "locations_state":  [
+                                         {
+                                             "new york (state)":  "https://www.loc.gov/search/?fa=location_state:new+york+%28state%29\u0026fo=json"
+                                         }
+                                     ],
+                 "medium":  [
+                                "1 map ; 59 x 86 cm."
+                            ],
+                 "mime_type":  [
+                                   "image/gif",
+                                   "image/tiff",
+                                   "image/jpeg",
+                                   "image/jp2"
+                               ],
+                 "notes":  [
+                               "Relief shown by hachures. Depths shown by soundings.",
+                               "Includes text, table of currents, notes, and 4 coastal panoramas.",
+                               "Copy 1 mounted on cloth."
+                           ],
+                 "number":  [
+                                "2012-12-31t10:12:18",
+                                "2004629241",
+                                "2025-06-06t21:28:42.100000",
+                                "sheet"
+                            ],
+                 "number_carrier_type":  [
+                                             "sheet"
+                                         ],
+                 "number_lccn":  [
+                                     "2004629241"
+                                 ],
+                 "number_source_modified":  [
+                                                "2025-06-06t21:28:42.100000",
+                                                "2012-12-31t10:12:18"
+                                            ],
+                 "online_format":  [
+                                       "image"
+                                   ],
+                 "original_format":  [
+                                         "map"
+                                     ],
+                 "other_formats":  [
+                                       {
+                                           "label":  "MARCXML Record",
+                                           "link":  "https://lccn.loc.gov/2004629241/marcxml"
+                                       },
+                                       {
+                                           "label":  "MODS Record",
+                                           "link":  "https://lccn.loc.gov/2004629241/mods"
+                                       },
+                                       {
+                                           "label":  "Dublin Core Record",
+                                           "link":  "https://lccn.loc.gov/2004629241/dc"
+                                       }
+                                   ],
+                 "partof":  [
+                                {
+                                    "count":  1308,
+                                    "title":  "transportation and communication",
+                                    "url":  "https://www.loc.gov/collections/transportation-and-communication/?fo=json"
+                                },
+                                {
+                                    "count":  57377,
+                                    "title":  "geography and map division",
+                                    "url":  "https://www.loc.gov/search/?fa=partof:geography+and+map+division\u0026fo=json"
+                                },
+                                {
+                                    "count":  1906198,
+                                    "title":  "catalog",
+                                    "url":  "https://www.loc.gov/search/?fa=partof:catalog\u0026fo=json"
+                                }
+                            ],
+                 "repository":  [
+                                    "Library of Congress Geography and Map Division Washington, D.C. 20540-4650 USA dcu"
+                                ],
+                 "resources":  [
+                                   {
+                                       "caption":  "Copy 1",
+                                       "files":  1,
+                                       "image":  "https://tile.loc.gov/storage-services/service/gmd/gmd380/g3804/g3804n/ct001258.gif",
+                                       "url":  "https://www.loc.gov/resource/g3804n.ct001258/"
+                                   }
+                               ],
+                 "rights":  [
+                                "\u003cp\u003e\u003cstrong\u003eThe content of the Library of Congress Geography and Map Division digitized collections is free to use and reuse unless a Rights Advisory statement is present that indicates otherwise.\u003c/strong\u003e\u003c/p\u003e\n\u003cp\u003eCredit Line: Library of Congress, Geography and Map Division.\u003c/p\u003e\n\u003cp\u003eMore about \u003ca href=\"/legal/\"\u003eCopyright and other Restrictions\u003c/a\u003e.\u003c/p\u003e\n\u003cp\u003eFor guidance about compiling full citations consult \u003ca href=\"/programs/teachers/getting-started-with-primary-sources/citing/\"\u003eCiting Primary Sources\u003c/a\u003e.\u003c/p\u003e\n"
+                            ],
+                 "score":  17.11039,
+                 "shard":  "01",
+                 "shelf_id":  "G3802.N4P5 1845 .U48",
+                 "site":  [
+                              "catalog"
+                          ],
+                 "source_modified":  "2000-01-01T12:00:00Z",
+                 "subject":  [
+                                 "maps",
+                                 "new york (state)",
+                                 "new york region",
+                                 "united states",
+                                 "nautical charts",
+                                 "new york bay"
+                             ],
+                 "subject_headings":  [
+                                          "Nautical charts--New York (State)--New York Bay",
+                                          "New York Region--Maps",
+                                          "United States--New York (State)"
+                                      ],
+                 "subjects":  [
+                                  {
+                                      "maps":  "https://www.loc.gov/search/?fa=subject:maps\u0026fo=json"
+                                  },
+                                  {
+                                      "nautical charts":  "https://www.loc.gov/search/?fa=subject:nautical+charts\u0026fo=json"
+                                  },
+                                  {
+                                      "new york (state)":  "https://www.loc.gov/search/?fa=subject:new+york+%28state%29\u0026fo=json"
+                                  },
+                                  {
+                                      "new york bay":  "https://www.loc.gov/search/?fa=subject:new+york+bay\u0026fo=json"
+                                  },
+                                  {
+                                      "new york region":  "https://www.loc.gov/search/?fa=subject:new+york+region\u0026fo=json"
+                                  },
+                                  {
+                                      "united states":  "https://www.loc.gov/search/?fa=subject:united+states\u0026fo=json"
+                                  }
+                              ],
+                 "timestamp":  "2026-04-29T15:47:23.273Z",
+                 "title":  "Map of New-York Bay and Harbor and the environs",
+                 "type":  [
+                              "cartographic"
+                          ],
+                 "url":  "https://www.loc.gov/item/2004629241/"
+             },
+    "resources":  [
+                      {
+                          "caption":  "Copy 1",
+                          "download_restricted":  false,
+                          "files":  [
+                                        [
+                                            {
+                                                "height":  943,
+                                                "levels":  1,
+                                                "mimetype":  "image/jpeg",
+                                                "url":  "https://tile.loc.gov/image-services/iiif/service:gmd:gmd380:g3804:g3804n:ct001258/full/pct:12.5/0/default.jpg",
+                                                "width":  1322
+                                            },
+                                            {
+                                                "height":  1886,
+                                                "levels":  1,
+                                                "mimetype":  "image/jpeg",
+                                                "url":  "https://tile.loc.gov/image-services/iiif/service:gmd:gmd380:g3804:g3804n:ct001258/full/pct:25/0/default.jpg",
+                                                "width":  2645
+                                            },
+                                            {
+                                                "height":  7546,
+                                                "info":  "https://tile.loc.gov/image-services/iiif/service:gmd:gmd380:g3804:g3804n:ct001258/info.json",
+                                                "levels":  6,
+                                                "mimetype":  "image/jp2",
+                                                "size":  12063159,
+                                                "url":  "https://tile.loc.gov/storage-services/service/gmd/gmd380/g3804/g3804n/ct001258.jp2",
+                                                "width":  10583
+                                            },
+                                            {
+                                                "height":  150,
+                                                "levels":  1,
+                                                "mimetype":  "image/gif",
+                                                "size":  11333,
+                                                "url":  "https://tile.loc.gov/storage-services/service/gmd/gmd380/g3804/g3804n/ct001258.gif",
+                                                "width":  210
+                                            },
+                                            {
+                                                "height":  null,
+                                                "levels":  1,
+                                                "mimetype":  "image/tiff",
+                                                "size":  239636400,
+                                                "url":  "https://tile.loc.gov/storage-services/master/gmd/gmd380/g3804/g3804n/ct001258.tif",
+                                                "width":  null
+                                            }
+                                        ]
+                                    ],
+                          "image":  "https://tile.loc.gov/storage-services/service/gmd/gmd380/g3804/g3804n/ct001258.gif",
+                          "resource_items":  false,
+                          "url":  "https://www.loc.gov/resource/g3804n.ct001258/"
+                      }
+                  ]
+}
