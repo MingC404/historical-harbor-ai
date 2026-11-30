@@ -1,0 +1,11 @@
+{
+  "version": "5.0.0",
+  "flags": {
+    "reviewed": false
+  },
+  "shapes": [],
+  "imagePath": "../regions/R02_train.png",
+  "imageData": null,
+  "imageWidth": 768,
+  "imageHeight": 768
+}

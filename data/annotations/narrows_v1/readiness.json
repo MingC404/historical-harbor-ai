@@ -1,0 +1,45 @@
+{
+  "ready": false,
+  "splits": {
+    "train": {
+      "regions": 2,
+      "tiles": 18,
+      "water": 0,
+      "land": 0,
+      "ignore": 1179648,
+      "unreviewed": [
+        "R01_train",
+        "R02_train"
+      ]
+    },
+    "validation": {
+      "regions": 1,
+      "tiles": 9,
+      "water": 0,
+      "land": 0,
+      "ignore": 589824,
+      "unreviewed": [
+        "R03_validation"
+      ]
+    },
+    "test": {
+      "regions": 1,
+      "tiles": 9,
+      "water": 0,
+      "land": 0,
+      "ignore": 589824,
+      "unreviewed": [
+        "R04_test"
+      ]
+    }
+  },
+  "issues": [
+    "train: region review is incomplete",
+    "train: both manually labelled classes are required",
+    "validation: region review is incomplete",
+    "validation: both manually labelled classes are required",
+    "test: region review is incomplete",
+    "test: both manually labelled classes are required"
+  ],
+  "note": "Tile count is not the number of independent spatial samples."
+}

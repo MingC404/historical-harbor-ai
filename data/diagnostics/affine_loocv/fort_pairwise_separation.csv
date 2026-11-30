@@ -1,0 +1,7 @@
+﻿model_a,model_b,separation_ground_geodesic_m,bearing_a_to_b_deg
+leave_out_C01-A,leave_out_C02-R,516.1577344388144,163.9543075524184
+leave_out_C01-A,leave_out_C03-R,659.5925770897742,163.95429967460962
+leave_out_C01-A,leave_out_K02-A,643.6859471151678,163.95430054828478
+leave_out_C02-R,leave_out_C03-R,143.43484265127904,163.95536865215715
+leave_out_C02-R,leave_out_K02-A,127.52821267654768,163.95536952592562
+leave_out_C03-R,leave_out_K02-A,15.90662997502841,343.9556665394834

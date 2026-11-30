@@ -1,0 +1,143 @@
+{
+  "source_dimensions": [
+    10583,
+    7546
+  ],
+  "source_sha256": "042cd057e2721429ac836d588e4efeed5049d8b83cc57d91117417d6de5e184b",
+  "prepared_date": "2026-11-29",
+  "package_id": "narrows_v1",
+  "source": {
+    "path": "data/raw/loc_2004629241_ct001258.jp2",
+    "item_id": "2004629241",
+    "url": "https://www.loc.gov/item/2004629241/",
+    "publication_year": 1845
+  },
+  "source_coordinate_convention": "Original raster pixel edges, top-left origin; x right, y down. Bounds [left, top, right, bottom) are half-open. Crops are unwarped and unscaled.",
+  "labels": {
+    "water": 0,
+    "land": 1,
+    "ignore": 255
+  },
+  "tile_size": 256,
+  "split_gap_checks": [
+    {
+      "a": "R01_train",
+      "b": "R02_train",
+      "edge_gap_pixels": 743.8064264309633
+    },
+    {
+      "a": "R01_train",
+      "b": "R03_validation",
+      "edge_gap_pixels": 332.0
+    },
+    {
+      "a": "R01_train",
+      "b": "R04_test",
+      "edge_gap_pixels": 532.0
+    },
+    {
+      "a": "R02_train",
+      "b": "R03_validation",
+      "edge_gap_pixels": 1232.4155143457097
+    },
+    {
+      "a": "R02_train",
+      "b": "R04_test",
+      "edge_gap_pixels": 932.0
+    },
+    {
+      "a": "R03_validation",
+      "b": "R04_test",
+      "edge_gap_pixels": 1637.329533111768
+    }
+  ],
+  "regions": [
+    {
+      "id": "R01_train",
+      "split": "train",
+      "bounds": [
+        3100,
+        1800,
+        3868,
+        2568
+      ],
+      "description": "Brooklyn/Narrows coast: land, bay and shoreline.",
+      "image": "regions/R01_train.png",
+      "mask": "masks/R01_train.png",
+      "annotation": "annotations/R01_train.json",
+      "width": 768,
+      "height": 768,
+      "image_sha256": "21889a90ef74930703ad659043edcbc211e86ba437fca6b6b57eb057e1539b9b",
+      "annotation_sha256": "8c7434455e50b0996c9d42bd460eaaee52ed7415d3cd36ccd12bba2869f94860",
+      "mask_sha256": "2df1eca3647fd2f12eb9b2706f2c7783bb8e9eb45c821dbd78781a3b5feb58f5",
+      "reviewed": false
+    },
+    {
+      "id": "R02_train",
+      "split": "train",
+      "bounds": [
+        2200,
+        3300,
+        2968,
+        4068
+      ],
+      "description": "Staten Island east shore: land, water and shoreline.",
+      "image": "regions/R02_train.png",
+      "mask": "masks/R02_train.png",
+      "annotation": "annotations/R02_train.json",
+      "width": 768,
+      "height": 768,
+      "image_sha256": "64791dc9647167c6f58c480f498b7f81c324133c431bae6b0b50896cac18aa19",
+      "annotation_sha256": "5cf6c0fa7ec8d211cb77249a067cdfc70a9b611b3ebbda7018f11d68285b43e3",
+      "mask_sha256": "2df1eca3647fd2f12eb9b2706f2c7783bb8e9eb45c821dbd78781a3b5feb58f5",
+      "reviewed": false
+    },
+    {
+      "id": "R03_validation",
+      "split": "validation",
+      "bounds": [
+        4200,
+        2500,
+        4968,
+        3268
+      ],
+      "description": "Gravesend Bay / barrier-shore context, held out for validation.",
+      "image": "regions/R03_validation.png",
+      "mask": "masks/R03_validation.png",
+      "annotation": "annotations/R03_validation.json",
+      "width": 768,
+      "height": 768,
+      "image_sha256": "32c10c018567c8c7f21f8a515a2a119cff11a3cc370a00a0c2f3b3f067e9260d",
+      "annotation_sha256": "f0d4d1b7729e605fb470136cdfa76b4992a85e58544003a29721ca2d47058769",
+      "mask_sha256": "2df1eca3647fd2f12eb9b2706f2c7783bb8e9eb45c821dbd78781a3b5feb58f5",
+      "reviewed": false
+    },
+    {
+      "id": "R04_test",
+      "split": "test",
+      "bounds": [
+        1800,
+        1600,
+        2568,
+        2368
+      ],
+      "description": "Staten Island north-shore context, held out for final evaluation.",
+      "image": "regions/R04_test.png",
+      "mask": "masks/R04_test.png",
+      "annotation": "annotations/R04_test.json",
+      "width": 768,
+      "height": 768,
+      "image_sha256": "364cecc850edb4b179b7ccef3b71251507ba2f1319820b4923d0db0fb4b43a6b",
+      "annotation_sha256": "838a6242b977d9402413bbe3dff2c04c35438843fec1abebde58357af172158a",
+      "mask_sha256": "2df1eca3647fd2f12eb9b2706f2c7783bb8e9eb45c821dbd78781a3b5feb58f5",
+      "reviewed": false
+    }
+  ],
+  "independent_region_counts": {
+    "train": 2,
+    "validation": 1,
+    "test": 1
+  },
+  "training_status": "not_run",
+  "annotation_status": "manual review required"
+}

@@ -1,0 +1,31 @@
+{
+  "generatedFor": "presentation website",
+  "sourceFilesUnchanged": true,
+  "assets": {
+    "fort-lafayette.jpg": "data/previews/loc_2004629241_fort_lafayette_context.jpg",
+    "historical-chart.jpg": "data/previews/loc_2004629241_overview.jpg",
+    "narrows.jpg": "data/previews/loc_2004629241_narrows_detail.jpg",
+    "affine-diagnostics.png": "data/diagnostics/affine_loocv/diagnostics.png",
+    "trial-points.csv": "data/narrows_trial_points.csv",
+    "loocv.csv": "data/diagnostics/affine_loocv/loocv.csv",
+    "fort-predictions.csv": "data/diagnostics/affine_loocv/fort_lafayette_predictions.csv",
+    "triangle-geometry.csv": "data/diagnostics/affine_loocv/triangle_geometry.csv",
+    "C01-historical.jpg": "data/previews/georef_review/C01_historical.jpg",
+    "C01-modern.jpg": "data/previews/georef_review/C01_modern.jpg",
+    "C02-historical.jpg": "data/previews/georef_review/C02_historical.jpg",
+    "C02-modern.jpg": "data/previews/georef_review/C02_modern.jpg",
+    "C03-historical.jpg": "data/previews/georef_review/C03_historical.jpg",
+    "C03-modern.jpg": "data/previews/georef_review/C03_modern.jpg",
+    "K02-historical.jpg": "data/previews/georef_review/K02_historical.jpg",
+    "K02-modern.jpg": "data/previews/georef_review/K02_modern.jpg"
+  },
+  "presentationAssets": [
+    "assets/modern-harbor-overview.jpg",
+    "assets/modern-harbor-overview.json",
+    "assets/harbor-common-historical.png",
+    "assets/harbor-common-modern.jpg",
+    "assets/harbor-common-frame.json",
+    "assets/historical-unwarped-context.jpg",
+    "assets/historical-unwarped-display.json"
+  ]
+}

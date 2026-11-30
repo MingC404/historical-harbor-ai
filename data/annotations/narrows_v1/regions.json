@@ -1,0 +1,65 @@
+{
+  "package_id": "narrows_v1",
+  "source": {
+    "path": "data/raw/loc_2004629241_ct001258.jp2",
+    "item_id": "2004629241",
+    "url": "https://www.loc.gov/item/2004629241/",
+    "publication_year": 1845
+  },
+  "coordinate_convention": "Original raster pixel edges, top-left origin; x right, y down. Bounds [left, top, right, bottom) are half-open. Crops are unwarped and unscaled.",
+  "labels": {
+    "water": 0,
+    "land": 1,
+    "ignore": 255
+  },
+  "minimum_split_gap_pixels": 256,
+  "tile_size": 256,
+  "tile_stride": 256,
+  "selection_note": "Small shoreline-focused pilot. Splits fixed on complete regions before tiling. Same chart, few spatial units; no claim of many independent samples. No modern shorelines used.",
+  "regions": [
+    {
+      "id": "R01_train",
+      "split": "train",
+      "bounds": [
+        3100,
+        1800,
+        3868,
+        2568
+      ],
+      "description": "Brooklyn/Narrows coast: land, bay and shoreline."
+    },
+    {
+      "id": "R02_train",
+      "split": "train",
+      "bounds": [
+        2200,
+        3300,
+        2968,
+        4068
+      ],
+      "description": "Staten Island east shore: land, water and shoreline."
+    },
+    {
+      "id": "R03_validation",
+      "split": "validation",
+      "bounds": [
+        4200,
+        2500,
+        4968,
+        3268
+      ],
+      "description": "Gravesend Bay / barrier-shore context, held out for validation."
+    },
+    {
+      "id": "R04_test",
+      "split": "test",
+      "bounds": [
+        1800,
+        1600,
+        2568,
+        2368
+      ],
+      "description": "Staten Island north-shore context, held out for final evaluation."
+    }
+  ]
+}

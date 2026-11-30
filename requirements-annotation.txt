@@ -1,0 +1,4 @@
+﻿# Use a separate Python 3.12+ environment for Labelme 7.
+labelme>=7,<8
+numpy>=1.26,<3
+Pillow>=10

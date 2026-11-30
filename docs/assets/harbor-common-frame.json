@@ -1,0 +1,56 @@
+{
+  "purpose": "Two maps display only; reuse of existing all-four least-squares affine, no refit, no new control points, no local shoreline adjustments",
+  "historical_source": "data/raw/loc_2004629241_ct001258.jp2",
+  "historical_size": [
+    10583,
+    7546
+  ],
+  "coefficient_source": "data/diagnostics/affine_loocv/affine_coefficients.csv",
+  "model": "all_4_least_squares",
+  "coefficient_rows": [
+    {
+      "model": "all_4_least_squares",
+      "output": "E_32618",
+      "intercept": "551447.0358366959",
+      "coefficient_pixel_x": "7.240823504960744",
+      "coefficient_pixel_y_down": "1.7747102183470373",
+      "normalized_design_condition": "11.014053152760274"
+    },
+    {
+      "model": "all_4_least_squares",
+      "output": "N_32618",
+      "intercept": "4520051.244064634",
+      "coefficient_pixel_x": "-0.6946317399057163",
+      "coefficient_pixel_y_down": "-8.726005977794369",
+      "normalized_design_condition": "11.014053152760274"
+    }
+  ],
+  "fit_crs": "EPSG:32618",
+  "display_crs": "EPSG:3857",
+  "extent": {
+    "xmin": -8257688.738519485,
+    "ymax": 4974071.895745198,
+    "xmax": -8226501.458148467,
+    "ymin": 4935937.915852288
+  },
+  "dimensions": [
+    1284,
+    1570
+  ],
+  "modern_original": "docs/assets/modern-harbor-overview.jpg",
+  "modern_pixel_crop_ltrb": [
+    458,
+    484,
+    1742,
+    2054
+  ],
+  "requested_display_bounds_wsen": [
+    -74.18,
+    40.48,
+    -73.9,
+    40.74
+  ],
+  "source_coordinate_convention": "Raw indices refer to pixel centers; top-left center (0,0), y down. Destination samples use target pixel centers. No half-pixel offset added to affine inputs.",
+  "processing": "Use inverse saved affine after target CRS conversion for historical bilinear display sampling. Modern crop is on original image pixel edges, no stretching. A single existing global affine is reused; no local deformation or shoreline matching.",
+  "limitations": "Four approximate points near the Narrows; larger-extent extrapolation remains exploratory and local differences remain. This display is not a new accuracy assessment."
+}

@@ -1,0 +1,24 @@
+{
+  "source": "data/raw/loc_2004629241_ct001258.jp2",
+  "raw_crop_ltrb": [
+    1800,
+    500,
+    6000,
+    4600
+  ],
+  "asset": "historical-unwarped-context.jpg",
+  "dimensions": [
+    4200,
+    4100
+  ],
+  "display_uniform_scale": 0.42,
+  "display_x": -72.88606420886754,
+  "display_y": -36.319216526898344,
+  "canvas_dimensions": [
+    1284,
+    1570
+  ],
+  "modern_reference": "harbor-common-modern.jpg",
+  "basis": "Presentation-only uniform scale plus translation at the existing P1 correspondence. No rotation, shear, affine coefficients, local deformation or refitting. Not a translation-only computational registration.",
+  "limitations": "Visual placement only. The original chart geometry is unchanged; scale is a display choice. The map extents are not claimed to be registered."
+}

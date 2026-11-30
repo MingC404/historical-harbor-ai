@@ -224,3 +224,37 @@ __marimo__/
 
 # Original map scans
 /data/raw/
+
+# Annotation tiles are reproducible from committed regions + manual polygon JSON.
+/data/annotations/*/tiles/
+/data/annotations/**/*.zip
+# Large derived locator PNG; retained locally, reproducible from JP2 + script.
+/data/previews/historical_point_locator/all_four_historical_overview.png
+# Download/cache components; retain modern mosaics and their JGW/PRJ + manifests.
+/data/previews/georef_review/*_tile_*.jpg
+/data/previews/georef_review/loc_half.jpg
+/data/downloads/
+*.part
+*.crdownload
+*.download
+*.tmp
+# Notebook/runtime scratch
+.ipynb_checkpoints/
+.venv-labeling/
+# Model artifacts stay local; logs, metrics and useful figures remain eligible for Git.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+/data/experiments/waterland/**/baseline.joblib
+/data/experiments/**/*.zip
+# Local credentials/environment variants
+.env.*
+!.env.example
+*.pem
+*.key
+/credentials.json
+/service-account*.json
+/.aws/
+/.codex/

@@ -1,0 +1,46 @@
+{
+  "input_sha256": {
+    "input_csv": "4e3968bcc7a145a93f9acebb3a125630eb8550a1538296e3c9fb04853808aea5",
+    "raw_jp2": "042cd057e2721429ac836d588e4efeed5049d8b83cc57d91117417d6de5e184b"
+  },
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "numpy": "2.4.6",
+  "target_fit_crs": "EPSG:32618",
+  "target_fit_wkt": "PROJCRS[\"WGS 84 / UTM zone 18N\",BASEGEOGCRS[\"WGS 84\",ENSEMBLE[\"World Geodetic System 1984 ensemble\",MEMBER[\"World Geodetic System 1984 (Transit)\"],MEMBER[\"World Geodetic System 1984 (G730)\"],MEMBER[\"World Geodetic System 1984 (G873)\"],MEMBER[\"World Geodetic System 1984 (G1150)\"],MEMBER[\"World Geodetic System 1984 (G1674)\"],MEMBER[\"World Geodetic System 1984 (G1762)\"],MEMBER[\"World Geodetic System 1984 (G2139)\"],MEMBER[\"World Geodetic System 1984 (G2296)\"],ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ENSEMBLEACCURACY[2.0]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4326]],CONVERSION[\"UTM zone 18N\",METHOD[\"Transverse Mercator\",ID[\"EPSG\",9807]],PARAMETER[\"Latitude of natural origin\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-75,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"Scale factor at natural origin\",0.9996,SCALEUNIT[\"unity\",1],ID[\"EPSG\",8805]],PARAMETER[\"False easting\",500000,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Navigation and medium accuracy spatial referencing.\"],AREA[\"Between 78°W and 72°W, northern hemisphere between equator and 84°N, onshore and offshore. Bahamas. Canada - Nunavut; Ontario; Quebec. Colombia. Cuba. Ecuador. Greenland. Haiti. Jamaica. Panama. Turks and Caicos Islands. United States (USA). Venezuela.\"],BBOX[0,-78,84,-72]],ID[\"EPSG\",32618]]",
+  "authoritative_input_target_columns": [
+    "target_x_3857",
+    "target_y_3857"
+  ],
+  "source_convention": "CSV pixel indices refer to pixel centers: (0,0) center of top-left pixel; y down. No flip or +0.5 applied. Edge coordinates would be (u+0.5,v+0.5), not used.",
+  "equation": "E=b0+b1*u+b2*v; N=c0+c1*u+c2*v; affine_coefficients.csv stores these raw-index coefficients",
+  "projection": "WGS84 / UTM zone 18N EPSG:32618; always_xy; residual directions additionally reported as WGS84 geodesic bearings",
+  "distance_method": "pyproj.Geod WGS84 inverse: observed reference -> predicted position. EPSG:3857 coordinate differences never used as ground metres.",
+  "geometry_thresholds": {
+    "noncollinear": "abs(double_area)>1e-12*max_edge^2",
+    "unstable": "min_angle<5deg OR centered isotropic-normalized design condition>30 OR triangle_quality<0.05",
+    "caution": "min_angle<10deg OR condition>15 OR quality<0.15",
+    "quality": "4*sqrt(3)*area/sum(edge^2), 1 equilateral",
+    "note": "Predeclared diagnostic heuristics, not accuracy certification; no points removed."
+  },
+  "fort_pixel": [
+    3515.0,
+    2485.0
+  ],
+  "fort_pixel_basis": "Existing notes/narrows_audit.md symbol representative (3515,2485); held identical in all 5 models; not surveyed; no modern truth coordinate",
+  "loocv_rmse_ground_m": 820.7897722765787,
+  "loocv_mae_ground_m": 782.6953282742793,
+  "loocv_max_ground_m": 1141.2092545856276,
+  "fort_max_pairwise_ground_m": 659.5925770897742,
+  "all4_training_rmse_ground_m": 170.01270486582274,
+  "all4_normalized_design_condition": 11.014053152760274,
+  "numerical_validation": [
+    "3857 -> UTM18N -> 3857 roundtrip < 1e-6 grid m",
+    "Every 3-point training residual < 1e-6 grid m",
+    "Normalized-SVD fits agree with direct 3x3 solve < 1e-6 grid m",
+    "All 4 LOO predictions agree with independent PRESS identity < 1e-5 grid m",
+    "All-4 least-squares residuals orthogonal to design < 1e-5",
+    "Input CSV and raw JP2 hashes unchanged"
+  ],
+  "interpretation": "Cross-validation of four approximate correspondences, NOT independent surveyed accuracy. K02 participates in 3 CV training folds and full fit; no extra independent check remains. Do not select a best fold. Full fit is an unweighted four-point least-squares solution, not averaged CV coefficients.",
+  "unchanged_after_run": true
+}

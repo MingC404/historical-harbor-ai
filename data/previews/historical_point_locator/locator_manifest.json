@@ -1,0 +1,155 @@
+{
+  "raw_path": "E:\\MUSA\\6950 AI\\homework\\historical-harbor-ai\\data\\raw\\loc_2004629241_ct001258.jp2",
+  "raw_format": "JPEG2000",
+  "raw_decoded_size": [
+    10583,
+    7546
+  ],
+  "method": "Pillow JPEG2000 full decode; local crop only; nearest-neighbor detail display; Lanczos overview",
+  "pixel_center_mapping": "out=(source_index-crop_edge_start+0.5)*scale-0.5 + margin",
+  "overview_width": 3600,
+  "overview_height": 2567,
+  "overview_header": 150,
+  "overview_scale_x": 0.3401681942738354,
+  "overview_scale_y": 0.34018022793533,
+  "sha256": {
+    "raw_jp2": "042cd057e2721429ac836d588e4efeed5049d8b83cc57d91117417d6de5e184b",
+    "input_csv": "4e3968bcc7a145a93f9acebb3a125630eb8550a1538296e3c9fb04853808aea5"
+  },
+  "files_unchanged": true,
+  "points": [
+    {
+      "id": "C01-A",
+      "role": "试用GCP",
+      "source_pixel_x": 3583,
+      "source_pixel_y": 2476,
+      "source_pixel_convention": "zero-based pixel centers; top-left center (0,0); y down",
+      "crop_edge_bounds": [
+        3133,
+        2101,
+        4033,
+        2851
+      ],
+      "crop_width": 900,
+      "crop_height": 750,
+      "scale_x": 2.0,
+      "scale_y": 2.0,
+      "header_height": 140,
+      "output_cross_center_x": 900.5,
+      "output_cross_center_y": 890.5,
+      "target_x_3857": "-8241269.9",
+      "target_y_3857": "4954796.0",
+      "target_crs": "EPSG:3857",
+      "frame_color": "#b65100",
+      "detail_path": "data\\previews\\historical_point_locator\\C01-A_historical_detail.png",
+      "overview_cross_center_x": 1218.492724180289,
+      "overview_cross_center_y": 991.9563344818447,
+      "overview_frame_output_bounds": [
+        1065.2469526599261,
+        864.2186588921282,
+        1371.398327506378,
+        1119.3538298436258
+      ]
+    },
+    {
+      "id": "C02-R",
+      "role": "试用GCP",
+      "source_pixel_x": 3960,
+      "source_pixel_y": 2480,
+      "source_pixel_convention": "zero-based pixel centers; top-left center (0,0); y down",
+      "crop_edge_bounds": [
+        3510,
+        2105,
+        4410,
+        2855
+      ],
+      "crop_width": 900,
+      "crop_height": 750,
+      "scale_x": 2.0,
+      "scale_y": 2.0,
+      "header_height": 140,
+      "output_cross_center_x": 900.5,
+      "output_cross_center_y": 890.5,
+      "target_x_3857": "-8237780.7",
+      "target_y_3857": "4954738.6",
+      "target_crs": "EPSG:3857",
+      "frame_color": "#6b299b",
+      "detail_path": "data\\previews\\historical_point_locator\\C02-R_historical_detail.png",
+      "overview_cross_center_x": 1346.736133421525,
+      "overview_cross_center_y": 993.317055393586,
+      "overview_frame_output_bounds": [
+        1193.4903619011623,
+        865.5793798038696,
+        1499.641736747614,
+        1120.714550755367
+      ]
+    },
+    {
+      "id": "C03-R",
+      "role": "试用GCP",
+      "source_pixel_x": 2745,
+      "source_pixel_y": 2782,
+      "source_pixel_convention": "zero-based pixel centers; top-left center (0,0); y down",
+      "crop_edge_bounds": [
+        2295,
+        2407,
+        3195,
+        3157
+      ],
+      "crop_width": 900,
+      "crop_height": 750,
+      "scale_x": 2.0,
+      "scale_y": 2.0,
+      "header_height": 140,
+      "output_cross_center_x": 900.5,
+      "output_cross_center_y": 890.5,
+      "target_x_3857": "-8248719.5",
+      "target_y_3857": "4952646.8",
+      "target_crs": "EPSG:3857",
+      "frame_color": "#24732c",
+      "detail_path": "data\\previews\\historical_point_locator\\C03-R_historical_detail.png",
+      "overview_cross_center_x": 933.431777378815,
+      "overview_cross_center_y": 1096.0514842300556,
+      "overview_frame_output_bounds": [
+        780.1860058584522,
+        968.3138086403393,
+        1086.337380704904,
+        1223.4489795918369
+      ]
+    },
+    {
+      "id": "K02-A",
+      "role": "检查点，不参与当前三点拟合",
+      "source_pixel_x": 2444,
+      "source_pixel_y": 3001,
+      "source_pixel_convention": "zero-based pixel centers; top-left center (0,0); y down",
+      "crop_edge_bounds": [
+        1994,
+        2626,
+        2894,
+        3376
+      ],
+      "crop_width": 900,
+      "crop_height": 750,
+      "scale_x": 2.0,
+      "scale_y": 2.0,
+      "header_height": 140,
+      "output_cross_center_x": 900.5,
+      "output_cross_center_y": 890.5,
+      "target_x_3857": "-8250967.8",
+      "target_y_3857": "4949972.1",
+      "target_crs": "EPSG:3857",
+      "frame_color": "#005eb8",
+      "detail_path": "data\\previews\\historical_point_locator\\K02-A_historical_detail.png",
+      "overview_cross_center_x": 831.0411509023905,
+      "overview_cross_center_y": 1170.550954147893,
+      "overview_frame_output_bounds": [
+        677.7953793820277,
+        1042.8132785581765,
+        983.9467542284796,
+        1297.948449509674
+      ]
+    }
+  ],
+  "date": "2026-11-28"
+}

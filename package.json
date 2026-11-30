@@ -1,0 +1,11 @@
+{
+  "name": "finding-a-lost-fort",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A buildless, local-first historical harbor scrollytelling presentation",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "check": "node scripts/check-site.mjs",
+    "preview": "node scripts/preview-site.mjs"
+  }
+}

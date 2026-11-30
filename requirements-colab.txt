@@ -1,0 +1,7 @@
+﻿# Colab-ready training environment; actual versions are logged per real run.
+numpy>=1.26,<3
+Pillow>=10
+scikit-learn>=1.4
+matplotlib>=3.8
+torch>=2.2,<3
+joblib>=1.3
