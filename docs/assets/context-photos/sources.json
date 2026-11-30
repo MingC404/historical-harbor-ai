@@ -1,0 +1,28 @@
+{
+  "purpose": "Context only; no changes to approximate correspondences",
+  "photos": [
+    {
+      "file": "fort-hamilton-park-1900-1915.jpg",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a25000/4a25200/4a25238r.jpg",
+      "place": "Fort Hamilton Park, Brooklyn",
+      "date": "Between 1900 and 1915",
+      "source": "Library of Congress, Prints & Photographs Division, Detroit Publishing Company Collection",
+      "page": "https://www.loc.gov/item/2016814956/",
+      "rights": "No known restrictions on publication; historical published photograph",
+      "rights_url": "https://www.loc.gov/rr/print/res/102_det.html",
+      "use": "Place-level historical background only; not an exact control-point photograph"
+    },
+    {
+      "file": "fort-hamilton-aerial-2025.jpg",
+      "url": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2502/8884140/1000w_q95.jpg",
+      "place": "Fort Hamilton, Brooklyn",
+      "date": "2025-02-11",
+      "source": "U.S. Army photo by Mark Getman / USAG Fort Hamilton, via DVIDS",
+      "page": "https://www.dvidshub.net/image/8884140/aerial-photos-showcase-historic-fort-hamilton",
+      "rights": "Marked PUBLIC DOMAIN by DVIDS; official U.S. Army photograph",
+      "rights_url": "https://www.dvidshub.net/about/copyright",
+      "use": "Place-level modern background only; not proof of precise point stability"
+    }
+  ],
+  "non_endorsement": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement."
+}
