@@ -43,6 +43,7 @@ const expectedChapters=['fort','worlds','ground','method','align','areas','learn
 if(C.chapters.map(c=>c.id).join(',')!==expectedChapters.join(','))throw Error('Incorrect chapter metadata order');
 let rendered='';const mainNode={set innerHTML(value){rendered=value;},insertAdjacentHTML(_where,value){rendered+=value;}};
 context.document={querySelector:selector=>selector==='#main'?mainNode:{replaceChildren(){}}};
+context.window.HarborMotion={cover:()=>'<div class="cover-motion"></div>'};
 context.window.iouExplanation=()=>'<div class="iou-explanation">Intersection / union</div>';
 context.window.renderHarborStory({C,D,esc:String,image:a=>`<img src="${a.src}">`,pending:()=>'',methods:s=>s,section:(id,v,s)=>`<section id="${id}">${v}${s}</section>`,step:(key,title,body)=>`<article>${title}${body}</article>`});
 const actualChapters=[...rendered.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]);
@@ -50,7 +51,7 @@ if(actualChapters.join(',')!==expectedChapters.join(','))throw Error('Incorrect 
 if(/data-model=|data-point=|data-equation-point=/.test(rendered))throw Error('Scroll-duplicate controls remain');
 console.log('PASS: cover and ten rendered content chapters in order, final scrolly sources chapter, no duplicate state controls.');
 
-for(const file of ['alignment-data.js','learning-methods.js']){requireFile(file);new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});}
+for(const file of ['alignment-data.js','learning-methods.js','story-motion.js']){requireFile(file);new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});}
 vm.runInNewContext(fs.readFileSync(path.join(root,'alignment-data.js'),'utf8'),context);
 if(context.window.HARBOR_OLS.length!==4||context.window.HARBOR_OLS.some(r=>r.use!=='training_residual_not_validation'))throw Error('Missing saved OLS residuals');
 requireFile('assets/all4-training-residuals.csv');
