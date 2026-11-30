@@ -1,0 +1,21 @@
+{
+  "selected_epoch": 22,
+  "validation": {
+    "loss": 0.4552871932586034,
+    "water": 0.6512077418774823,
+    "land": 0.719304093476587,
+    "mean": 0.6852559176770346,
+    "valid_pixels": 589824,
+    "confusion_matrix": [
+      [
+        202818,
+        4242
+      ],
+      [
+        104389,
+        278375
+      ]
+    ]
+  },
+  "rule": "maximum validation mean IoU; ties use lower validation loss"
+}

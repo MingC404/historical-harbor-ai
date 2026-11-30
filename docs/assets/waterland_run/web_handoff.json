@@ -1,0 +1,45 @@
+{
+  "loss": {
+    "title": "Training / validation loss curves",
+    "status": "available",
+    "src": "assets/waterland_run/loss_curves.png",
+    "alt": "Actual training and validation loss by epoch",
+    "caption": "Validation-selected checkpoint: epoch 22"
+  },
+  "iou": {
+    "title": "Baseline vs U-Net",
+    "status": "available",
+    "rows": [
+      {
+        "method": "baseline",
+        "water": 0.4237163133726054,
+        "land": 0.7507578113245399,
+        "mean": 0.5872370623485726
+      },
+      {
+        "method": "unet",
+        "water": 0.5277402571414278,
+        "land": 0.7289076116610373,
+        "mean": 0.6283239344012326
+      }
+    ],
+    "caption": "Same held-out test regions; 255 ignored; IoU in [0,1]."
+  },
+  "test": {
+    "title": "Test-region labels, prediction and errors",
+    "status": "available",
+    "manual": {
+      "src": "assets/waterland_run/R04_test_labels.png",
+      "alt": "Manual labels"
+    },
+    "prediction": {
+      "src": "assets/waterland_run/R04_test_unet_prediction.png",
+      "alt": "U-Net test prediction"
+    },
+    "errorMap": {
+      "src": "assets/waterland_run/R04_test_unet_errors.png",
+      "alt": "Red: incorrect. Light: correct. Grey: ignored."
+    },
+    "caption": "Same test-region geometry. Red incorrect; light correct; grey ignore."
+  }
+}
