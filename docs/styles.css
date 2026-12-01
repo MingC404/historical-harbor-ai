@@ -44,3 +44,13 @@
 @media(max-width:800px){.context-photos img{height:110px}.performance{padding:.6rem;gap:.3rem}.performance-table{font-size:.8rem}.performance-table th,.performance-table td{padding:.4rem .2rem}.performance h3{font-size:.95rem}.performance>p{font-size:.75rem}.performance>.caption{font-size:.65rem}.performance>.iou-explanation{min-height:110px;max-height:145px}.performance>.iou-explanation>svg{max-height:145px}}
 
 .fort-overview [data-fort-model] text{font-size:12px}.fort-overview .ols-fort text{font-size:13px}
+
+/* One-time, time-driven reveals; SVG positions stay unchanged. */
+.entry-item{opacity:0;visibility:hidden}.entry-playing .entry-item{animation:entry-fade .45s ease both;animation-delay:var(--entry-delay,0ms)}.entry-complete .entry-item{opacity:1;visibility:visible}.entry-playing .entry-path{stroke-dasharray:1;animation:entry-draw .7s ease both;animation-delay:900ms}.formula-explanation{fill:var(--ink);font-size:18px}
+@keyframes entry-fade{from{opacity:0;visibility:visible}to{opacity:1;visibility:visible}}@keyframes entry-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+:root{--guide-ink:#587989}.coast-guide{stroke:var(--guide-ink);stroke-width:4.5}.coast-halo{stroke:rgba(250,247,237,.55);stroke-width:6}.historic-fort-guide,.estimated-fort-guide{stroke:var(--guide-ink);fill:#58798926;stroke-width:4.5}.fort-marker-halo{stroke:rgba(250,247,237,.55);stroke-width:6.5}
+.performance>.iou-explanation{flex:1;max-height:205px;margin-bottom:.6rem}.performance>.iou-explanation>svg{max-height:205px}
+@media(prefers-reduced-motion:reduce){.entry-item{opacity:1!important;visibility:visible!important;animation:none!important}.entry-path{animation:none!important;stroke-dashoffset:0!important}}
+@media(max-width:800px){.performance>.iou-explanation{max-height:145px;margin-bottom:.3rem}.performance>.iou-explanation>svg{max-height:145px}}
+
+.scatter-legend{top:1rem;right:1rem;bottom:auto;left:auto;flex-direction:column;gap:.15rem;align-items:flex-start}.scatter-legend .ols-legend:before{content:"+";background:none;border-radius:0;font-size:1rem;font-weight:bold;height:auto;line-height:.6rem;color:var(--color)}
