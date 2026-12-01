@@ -1,0 +1,92 @@
+{
+  "epochs": 25,
+  "batch_size": 4,
+  "lr": 0.001,
+  "seed": 42,
+  "ignore_index": 255,
+  "tile_size": 256,
+  "base_channels": 16,
+  "augmentation": "Training only: synchronized flips and 90-degree rotations",
+  "loss": "Unweighted cross entropy over labelled pixels only",
+  "checkpoint_selection": "maximum validation mean IoU; ties use lower validation loss",
+  "test_policy": "Test not used for tuning or checkpoint selection",
+  "manifest_sha256": "0a1ab4815825d5a7e9e53a2a7874920f36f618c574987e0cc0c28b0f10d0705f",
+  "regions_spec_sha256": "2dfbc04100595284e19bcf71b1d47050f32a499dfc052d8cd2cf32b47872c5cb",
+  "readiness": {
+    "ready": true,
+    "splits": {
+      "train": {
+        "regions": 2,
+        "tiles": 18,
+        "water": 784447,
+        "land": 391840,
+        "ignore": 3361,
+        "unreviewed": []
+      },
+      "validation": {
+        "regions": 1,
+        "tiles": 9,
+        "water": 207060,
+        "land": 382764,
+        "ignore": 0,
+        "unreviewed": []
+      },
+      "test": {
+        "regions": 1,
+        "tiles": 9,
+        "water": 176844,
+        "land": 412980,
+        "ignore": 0,
+        "unreviewed": []
+      }
+    },
+    "issues": [],
+    "note": "Tile count is not the number of independent spatial samples."
+  },
+  "device": "cpu",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "Pillow": "12.3.0",
+    "scikit-learn": "1.9.0",
+    "matplotlib": "3.11.0"
+  },
+  "python": "3.14.6",
+  "training_script_sha256": "3ddee4a002517c7ebde202dbdfd54d0bde63661a84a502733b1a05f28589dc3b",
+  "data_script_sha256": "0d1a6e9c1a18f256770c44d0f21d7b0401dab94398e7c7b74f12fac966caf4bb",
+  "num_workers": 0,
+  "model": {
+    "architecture": "SmallUNet",
+    "input_channels": 3,
+    "classes": 2,
+    "encoder_channels": [
+      16,
+      32,
+      64
+    ],
+    "bottleneck_channels": 128,
+    "decoder_channels": [
+      64,
+      32,
+      16
+    ],
+    "levels": 3,
+    "normalization": "GroupNorm(4)",
+    "activation": "ReLU",
+    "upsampling": "ConvTranspose2d",
+    "input_size": [
+      256,
+      256
+    ],
+    "parameters": 482754
+  },
+  "torch_num_threads": 4,
+  "requested_epochs": 25,
+  "epoch_budget_decision": {
+    "budget_seconds": 1800,
+    "first_epoch_seconds": 7.686132099945098,
+    "estimated_requested_seconds": 192.15330249862745,
+    "selected_epochs": 25,
+    "reason": "Keep 25 epochs if estimated train+validation time is at most 30 minutes; otherwise use the number fitting that budget. Decision made before test evaluation."
+  }
+}

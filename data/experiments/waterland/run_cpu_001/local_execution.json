@@ -1,0 +1,12 @@
+{
+  "python": "E:\\MUSA\\6950 AI\\homework\\historical-harbor-ai\\.cache\\waterland_cpu_env\\Scripts\\python.exe",
+  "environment": "Project-local venv with read-only system site packages; CPU torch installed only in venv",
+  "command": ".cache/waterland_cpu_env/Scripts/python.exe -u .cache/run_waterland_cpu.py",
+  "device": "cpu",
+  "num_workers": 0,
+  "requested_epochs": 25,
+  "completed_epochs": 25,
+  "test_runs": 1,
+  "website_preview": "http://127.0.0.1:5173/#model",
+  "protected_inputs_unchanged": true
+}

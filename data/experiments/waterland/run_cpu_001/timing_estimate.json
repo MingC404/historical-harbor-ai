@@ -1,0 +1,9 @@
+{
+  "device": "cpu",
+  "first_epoch_train_validation_seconds": 7.686132099945098,
+  "planned_epochs": 25,
+  "estimated_all_epochs_seconds": 192.15330249862745,
+  "estimated_remaining_epochs_seconds": 184.46717039868236,
+  "baseline_seconds": 8.923596299951896,
+  "note": "Estimate from first train+validation epoch; excludes setup, checkpoint I/O, final test/export and user pause. Later epochs can differ. No test metrics used."
+}

@@ -68,9 +68,9 @@
       "width": 768,
       "height": 768,
       "image_sha256": "21889a90ef74930703ad659043edcbc211e86ba437fca6b6b57eb057e1539b9b",
-      "annotation_sha256": "8c7434455e50b0996c9d42bd460eaaee52ed7415d3cd36ccd12bba2869f94860",
-      "mask_sha256": "2df1eca3647fd2f12eb9b2706f2c7783bb8e9eb45c821dbd78781a3b5feb58f5",
-      "reviewed": false
+      "annotation_sha256": "69329fcc1af73481bb551dc9e19cdfeb58a5edac511a79be97ee829ba7ff386e",
+      "mask_sha256": "523485e7f630763eed25789e5ec5efb1ca15993c49a39f2cba39f295ac4aa5ae",
+      "reviewed": true
     },
     {
       "id": "R02_train",
@@ -88,9 +88,9 @@
       "width": 768,
       "height": 768,
       "image_sha256": "64791dc9647167c6f58c480f498b7f81c324133c431bae6b0b50896cac18aa19",
-      "annotation_sha256": "5cf6c0fa7ec8d211cb77249a067cdfc70a9b611b3ebbda7018f11d68285b43e3",
-      "mask_sha256": "2df1eca3647fd2f12eb9b2706f2c7783bb8e9eb45c821dbd78781a3b5feb58f5",
-      "reviewed": false
+      "annotation_sha256": "e0bb398c32b788696666ceea1051ae4fd709fdbdc78efabf16ea0eed1c232ee3",
+      "mask_sha256": "a5b712e4ec7172ba2aef8418d3b8fc00c550fd05388dce7383027ab422288e1f",
+      "reviewed": true
     },
     {
       "id": "R03_validation",
@@ -108,9 +108,9 @@
       "width": 768,
       "height": 768,
       "image_sha256": "32c10c018567c8c7f21f8a515a2a119cff11a3cc370a00a0c2f3b3f067e9260d",
-      "annotation_sha256": "f0d4d1b7729e605fb470136cdfa76b4992a85e58544003a29721ca2d47058769",
-      "mask_sha256": "2df1eca3647fd2f12eb9b2706f2c7783bb8e9eb45c821dbd78781a3b5feb58f5",
-      "reviewed": false
+      "annotation_sha256": "4463ceb367c6b4c4acbc52ab796deef51b4aa93a74168484768c734505e5156e",
+      "mask_sha256": "652666c1e089d940a1d78247dc011db2b677fa92466e189a8964dcc188d23f4f",
+      "reviewed": true
     },
     {
       "id": "R04_test",
@@ -128,9 +128,9 @@
       "width": 768,
       "height": 768,
       "image_sha256": "364cecc850edb4b179b7ccef3b71251507ba2f1319820b4923d0db0fb4b43a6b",
-      "annotation_sha256": "838a6242b977d9402413bbe3dff2c04c35438843fec1abebde58357af172158a",
-      "mask_sha256": "2df1eca3647fd2f12eb9b2706f2c7783bb8e9eb45c821dbd78781a3b5feb58f5",
-      "reviewed": false
+      "annotation_sha256": "f39b96cd8de6e7683c807539385be07d8309683e903d18234439d0f13cb91ee3",
+      "mask_sha256": "92015291dd7b6a64b7d13a9700627a4000a921e1c54479522a729f6be0f48b2b",
+      "reviewed": true
     }
   ],
   "independent_region_counts": {
@@ -139,5 +139,5 @@
     "test": 1
   },
   "training_status": "not_run",
-  "annotation_status": "manual review required"
+  "annotation_status": "reviewed"
 }

@@ -8,6 +8,10 @@ from waterland_data import rasterize_annotation,confusion_matrix,iou_from_confus
 from waterland_training import train_run
 ROOT=Path(__file__).resolve().parents[1]
 class AnnotationSafeguards(unittest.TestCase):
+    def test_rectangle_then_water_then_ignore_preserves_order(self):
+        ann={'imageWidth':8,'imageHeight':8,'shapes':[{'label':'land','shape_type':'rectangle','points':[[7,7],[1,1]]},{'label':'water','points':[[2,2],[6,2],[6,6],[2,6]]},{'label':'ignore','points':[[3,3],[4,3],[4,4],[3,4]]}]}
+        a=np.array(rasterize_annotation(ann,(8,8)))
+        self.assertEqual(a[0,0],255);self.assertEqual(a[1,1],1);self.assertEqual(a[2,2],0);self.assertEqual(a[3,3],255)
     def test_uncovered_pixels_are_ignore(self):
         ann={'imageWidth':8,'imageHeight':8,'shapes':[{'label':'land','shape_type':'polygon','points':[[1,1],[3,1],[3,3],[1,3]]}]}
         a=np.array(rasterize_annotation(ann,(8,8)));self.assertEqual(a[0,0],255);self.assertEqual(a[2,2],1);self.assertEqual(int((a==0).sum()),0)

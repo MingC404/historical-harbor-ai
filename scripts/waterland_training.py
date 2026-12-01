@@ -116,7 +116,7 @@ def export_test_results(model,baseline,package,out,device):
     write_json(out/'test_metrics.json',{'status':'completed','selection':'Validation only; test evaluated after selection','ignore_label':255,'aggregation':'Pooled native test-region pixels; not mean of tile IoUs','metrics':metrics,'regions':records,'error_map_key':{'red':'incorrect labelled pixel','light':'correct labelled pixel','grey':'ignore, not evaluated'},'uncertainty':'Small same-chart spatial holdout. No generalization or registration-accuracy claim.'})
     return metrics,next(iter(regions))
 
-def train_run(package,out,epochs=25,batch_size=4,lr=1e-3,seed=42):
+def train_run(package,out,epochs=25,batch_size=4,lr=1e-3,seed=42,device_name="auto",on_first_epoch=None,epoch_budget_seconds=None):
     if epochs<1 or batch_size<1:raise ValueError('epochs and batch_size must be positive')
     report=require_ready(package) # Stops BEFORE importing torch, creating output dirs or fitting.
     import torch
@@ -127,20 +127,42 @@ def train_run(package,out,epochs=25,batch_size=4,lr=1e-3,seed=42):
     out.mkdir(parents=True,exist_ok=True);random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
     if torch.cuda.is_available():torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True
-    device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    if device_name not in {'auto','cpu','cuda'}:raise ValueError('device_name must be auto, cpu or cuda')
+    device=torch.device(('cuda' if torch.cuda.is_available() else 'cpu') if device_name=='auto' else device_name)
     config={'epochs':epochs,'batch_size':batch_size,'lr':lr,'seed':seed,'ignore_index':255,'tile_size':256,'base_channels':16,'augmentation':'Training only: synchronized flips and 90-degree rotations','loss':'Unweighted cross entropy over labelled pixels only','checkpoint_selection':'maximum validation mean IoU; ties use lower validation loss','test_policy':'Test not used for tuning or checkpoint selection','manifest_sha256':sha256(Path(package)/'manifest.json'),'regions_spec_sha256':sha256(Path(package)/'regions.json'),'readiness':report,'device':str(device),'versions':{name:importlib.metadata.version(name) for name in ['torch','numpy','Pillow','scikit-learn','matplotlib']},'python':platform.python_version(),'training_script_sha256':sha256(__file__),'data_script_sha256':sha256(Path(__file__).with_name('waterland_data.py'))};write_json(out/'run_config.json',config)
-    baseline=fit_baseline(package,out,seed)
+    config['num_workers']=0
+    config['model']={'architecture':'SmallUNet','input_channels':3,'classes':2,'encoder_channels':[16,32,64],'bottleneck_channels':128,'decoder_channels':[64,32,16],'levels':3,'normalization':'GroupNorm(4)','activation':'ReLU','upsampling':'ConvTranspose2d','input_size':[256,256]}
+    write_json(out/'run_config.json',config)
+    baseline_start=time.perf_counter();baseline=fit_baseline(package,out,seed);baseline_seconds=time.perf_counter()-baseline_start
     train=DataLoader(TileDataset(package,'train',augment=True),batch_size=batch_size,shuffle=True,num_workers=0)
     val=DataLoader(TileDataset(package,'validation'),batch_size=batch_size,shuffle=False,num_workers=0)
     model=build_unet().to(device);optimizer=torch.optim.Adam(model.parameters(),lr=lr);logs=[];best=(-1.,float('-inf'));selected_epoch=None
+    config['model']['parameters']=sum(p.numel() for p in model.parameters());config['torch_num_threads']=torch.get_num_threads()
+    write_json(out/'run_config.json',config)
+    planned_epochs=epochs
     for epoch in range(1,epochs+1):
-        start=time.time();tr=run_epoch(model,train,device,optimizer);va=run_epoch(model,val,device)
+        if epoch>planned_epochs:break
+        start=time.perf_counter();tr=run_epoch(model,train,device,optimizer);va=run_epoch(model,val,device)
         if tr['loss'] is None or va['mean'] is None:raise ValueError('No evaluable training/validation labels')
-        logs.append({'epoch':epoch,'train_loss':tr['loss'],'validation_loss':va['loss'],'validation_water_iou':va['water'],'validation_land_iou':va['land'],'validation_mean_iou':va['mean'],'seconds':time.time()-start});write_csv(out/'training_log.csv',logs)
+        logs.append({'epoch':epoch,'train_loss':tr['loss'],'validation_loss':va['loss'],'validation_water_iou':va['water'],'validation_land_iou':va['land'],'validation_mean_iou':va['mean'],'seconds':time.perf_counter()-start});write_csv(out/'training_log.csv',logs)
+        if epoch==1 and epoch_budget_seconds is not None:
+            seconds=logs[-1]['seconds']
+            planned_epochs=min(epochs,max(1,int(epoch_budget_seconds/seconds)))
+            config['requested_epochs']=epochs;config['epochs']=planned_epochs
+            config['epoch_budget_decision']={'budget_seconds':epoch_budget_seconds,'first_epoch_seconds':seconds,'estimated_requested_seconds':seconds*epochs,'selected_epochs':planned_epochs,'reason':'Keep 25 epochs if estimated train+validation time is at most 30 minutes; otherwise use the number fitting that budget. Decision made before test evaluation.'}
+            write_json(out/'run_config.json',config)
+            print(f'Automatic time budget: {planned_epochs}/{epochs} epochs selected before test evaluation.',flush=True)
         rank=(va['mean'],-va['loss'])
         if rank>best:
             best=rank;selected_epoch=epoch;torch.save({'state_dict':model.state_dict(),'config':config,'selected_epoch':epoch,'validation':va},out/'best_unet.pt')
         print(f'Epoch {epoch}: train loss {tr["loss"]:.4f}; val loss {va["loss"]:.4f}; val mIoU {va["mean"]:.4f}')
+        if epoch==1:
+            seconds=logs[-1]['seconds']
+            timing={'device':str(device),'first_epoch_train_validation_seconds':seconds,'planned_epochs':planned_epochs,'estimated_all_epochs_seconds':seconds*planned_epochs,'estimated_remaining_epochs_seconds':seconds*(planned_epochs-1),'baseline_seconds':baseline_seconds,'note':'Estimate from first train+validation epoch; excludes setup, checkpoint I/O, final test/export and user pause. Later epochs can differ. No test metrics used.'}
+            write_json(out/'timing_estimate.json',timing)
+            print(f'First epoch (train + validation): {seconds:.1f}s; {planned_epochs} epochs estimated {seconds*planned_epochs/60:.1f} min; remaining {seconds*(planned_epochs-1)/60:.1f} min. Excludes final test/export.',flush=True)
+            if on_first_epoch is not None and not on_first_epoch(timing):
+                print('Stopped after epoch 1. Checkpoint/logs saved; test not evaluated.');return None
     selected=torch.load(out/'best_unet.pt',map_location=device,weights_only=False);model.load_state_dict(selected['state_dict'])
     # Only our own checkpoint is loaded. No external/untrusted pickle is read.
     write_json(out/'checkpoint_selection.json',{'selected_epoch':selected_epoch,'validation':selected['validation'],'rule':config['checkpoint_selection']})

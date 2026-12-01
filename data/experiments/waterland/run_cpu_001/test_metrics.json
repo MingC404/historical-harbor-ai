@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "selection": "Validation only; test evaluated after selection",
+  "ignore_label": 255,
+  "aggregation": "Pooled native test-region pixels; not mean of tile IoUs",
+  "metrics": {
+    "baseline": {
+      "water": 0.4237163133726054,
+      "land": 0.7507578113245399,
+      "mean": 0.5872370623485726,
+      "valid_pixels": 589824,
+      "confusion_matrix": [
+        [
+          91349,
+          85495
+        ],
+        [
+          38746,
+          374234
+        ]
+      ]
+    },
+    "unet": {
+      "water": 0.5277402571414278,
+      "land": 0.7289076116610373,
+      "mean": 0.6283239344012326,
+      "valid_pixels": 589824,
+      "confusion_matrix": [
+        [
+          137137,
+          39707
+        ],
+        [
+          83013,
+          329967
+        ]
+      ]
+    }
+  },
+  "regions": [
+    {
+      "region_id": "R04_test",
+      "method": "baseline",
+      "water": 0.4237163133726054,
+      "land": 0.7507578113245399,
+      "mean": 0.5872370623485726,
+      "valid_pixels": 589824,
+      "confusion_matrix": [
+        [
+          91349,
+          85495
+        ],
+        [
+          38746,
+          374234
+        ]
+      ]
+    },
+    {
+      "region_id": "R04_test",
+      "method": "unet",
+      "water": 0.5277402571414278,
+      "land": 0.7289076116610373,
+      "mean": 0.6283239344012326,
+      "valid_pixels": 589824,
+      "confusion_matrix": [
+        [
+          137137,
+          39707
+        ],
+        [
+          83013,
+          329967
+        ]
+      ]
+    }
+  ],
+  "error_map_key": {
+    "red": "incorrect labelled pixel",
+    "light": "correct labelled pixel",
+    "grey": "ignore, not evaluated"
+  },
+  "uncertainty": "Small same-chart spatial holdout. No generalization or registration-accuracy claim."
+}

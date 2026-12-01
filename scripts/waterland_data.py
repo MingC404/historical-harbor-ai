@@ -49,14 +49,20 @@ def rasterize_annotation(annotation, expected_size):
     if (annotation['imageWidth'],annotation['imageHeight'])!=tuple(expected_size): raise ValueError('Annotation image size mismatch')
     canvas=Image.new('L', expected_size, 255); draw=ImageDraw.Draw(canvas)
     for shape in annotation.get('shapes',[]):
-        if shape.get('shape_type','polygon')!='polygon': raise ValueError('Only polygons are accepted')
+        shape_type=shape.get('shape_type','polygon')
+        if shape_type not in {'polygon','rectangle'}: raise ValueError('Only polygons and rectangles are accepted')
         label=shape['label'].strip().lower()
         if label not in LABELS: raise ValueError(f'Unknown label: {label}')
         points=shape['points']
-        if len(points)<3: raise ValueError('Polygon needs at least three points')
+        if shape_type=='polygon' and len(points)<3: raise ValueError('Polygon needs at least three points')
+        if shape_type=='rectangle' and len(points)!=2: raise ValueError('Rectangle needs exactly two points')
         for x,y in points:
             if not np.isfinite([x,y]).all() or not (0<=x<=expected_size[0] and 0<=y<=expected_size[1]): raise ValueError('Polygon outside image')
-        draw.polygon([tuple(p) for p in points], fill=LABELS[label])
+        if shape_type=='rectangle':
+            (x1,y1),(x2,y2)=points
+            draw.rectangle((min(x1,x2),min(y1,y2),max(x1,x2),max(y1,y2)),fill=LABELS[label])
+        else:
+            draw.polygon([tuple(p) for p in points], fill=LABELS[label])
     return canvas
 
 def colorize(mask):

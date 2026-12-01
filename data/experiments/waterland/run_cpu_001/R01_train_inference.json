@@ -1,0 +1,18 @@
+{
+  "type": "inference only",
+  "checkpoint_sha256": "75f032deec182ded79f394714fca3a5e76f5820d669f529915d6a5c904c7c4d3",
+  "selected_epoch": 22,
+  "region": "R01_train",
+  "role": "training-region example; not independent test evidence",
+  "tile_size": 256,
+  "stride": 256,
+  "postprocessing": "none",
+  "symbol_source_pixel": [
+    3515,
+    2485
+  ],
+  "symbol_region_pixel": [
+    415,
+    685
+  ]
+}
