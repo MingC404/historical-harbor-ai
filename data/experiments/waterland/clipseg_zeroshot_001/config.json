@@ -1,0 +1,73 @@
+{
+  "model": "CIDAS/clipseg-rd64-refined",
+  "model_revision": "999e0328d9e10b484360c477313983f9afdd7050",
+  "prompt": "water on a historical nautical chart",
+  "threshold": 0.5,
+  "rule": "score >= 0.5 is water (0); otherwise land (1)",
+  "package": "narrows_v1",
+  "split": {
+    "train": [
+      "R01",
+      "R02"
+    ],
+    "validation": [
+      "R03"
+    ],
+    "test": [
+      "R04"
+    ]
+  },
+  "labels": {
+    "water": 0,
+    "land": 1,
+    "ignore": 255
+  },
+  "tile_size": 256,
+  "batch_size": 1,
+  "device": "cpu",
+  "processor": {
+    "_processor_class": "CLIPSegProcessor",
+    "do_resize": true,
+    "do_rescale": true,
+    "do_normalize": true,
+    "size": {
+      "height": 352,
+      "width": 352
+    },
+    "resample": 2,
+    "rescale_factor": 0.00392156862745098,
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "do_convert_rgb": null,
+    "image_processor_type": "ViTImageProcessor"
+  },
+  "interpolation": {
+    "input": "logits",
+    "mode": "bilinear",
+    "align_corners": false,
+    "output_size": [
+      256,
+      256
+    ]
+  },
+  "cpu_threads": 4,
+  "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "python": "3.12.12",
+  "dependencies": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.56.2",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "water": 0.014684624471524497,
+  "land": 0.5673284474741701,
+  "mean": 0.2910065359728473,
+  "valid_pixels": 589824,
+  "confusion_matrix": [
+    [
+      3779,
+      173065
+    ],
+    [
+      80500,
+      332480
+    ]
+  ],
+  "counts": {
+    "water": {
+      "tp": 3779,
+      "fp": 80500,
+      "fn": 173065
+    },
+    "land": {
+      "tp": 332480,
+      "fp": 173065,
+      "fn": 80500
+    }
+  },
+  "region": "R04_test",
+  "matrix_order": [
+    "water",
+    "land"
+  ],
+  "matrix_axes": [
+    "label",
+    "prediction"
+  ],
+  "ignore_pixels": 0,
+  "predicted_pixels": {
+    "water": 84279,
+    "land": 505545
+  },
+  "timing": {
+    "inference_seconds": 7.566250799991394,
+    "setup_seconds": 16.384503000001132,
+    "inference_scope": "processor, forward, resize, sigmoid and score copy"
+  }
+}

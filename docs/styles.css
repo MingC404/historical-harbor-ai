@@ -54,3 +54,16 @@
 @media(max-width:800px){.performance>.iou-explanation{max-height:145px;margin-bottom:.3rem}.performance>.iou-explanation>svg{max-height:145px}}
 
 .scatter-legend{top:1rem;right:1rem;bottom:auto;left:auto;flex-direction:column;gap:.15rem;align-items:flex-start}.scatter-legend .ols-legend:before{content:"+";background:none;border-radius:0;font-size:1rem;font-weight:bold;height:auto;line-height:.6rem;color:var(--color)}
+
+.clipseg-frame{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.45rem}
+.clipseg-layers{position:relative;min-height:0}
+.clipseg-frame .performance-table{width:min(95%,38rem);margin:0 auto .45rem}
+.clipseg-buttons{display:none}
+@media(max-width:800px){
+  .clipseg-frame{grid-template-rows:minmax(0,1fr) auto auto}
+  .clipseg-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:.3rem}
+  .clipseg-buttons button{font-size:.75rem;padding:.25rem .4rem}
+  .clipseg-buttons button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .scene>.stage-pane[data-chapter=clipseg]{padding-top:2.6rem}
+  .clipseg-layers .image-overlay-label{top:.5rem}
+}

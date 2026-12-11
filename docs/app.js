@@ -70,7 +70,7 @@ setModel('regions');setModel('0');setModel('loss');
 const main=document.querySelector('#main'),flow=document.createElement('div'),stage=document.createElement('aside');
 flow.id='story-flow';stage.id='visual-stage';stage.setAttribute('aria-label','Story visual');stage.innerHTML='<div class="stage-heading"><h2 id="stage-title"></h2><span id="stage-page" class="chapter-page"></span></div><div id="stage-window"></div>';const stageWindow=stage.querySelector('#stage-window');
 const chapters=[...main.querySelectorAll('.chapter')];
-const credits={fort:'LOC, 1845 / modern: Esri and imagery contributors / visual guide only',worlds:'Historical: LOC, 1845 / Modern: Esri, Vantor, Earthstar Geographics, GIS User Community',ground:'Historical: LOC / Modern: NYC OTI, 2024',method:'Teaching illustration / not research output',align:'Existing affine and LOOCV outputs',areas:'LOC, 1845 / reviewed manual masks',learning:'Illustration / actual run_cpu_001 configuration',predictions:'run_cpu_001 / native region pixels',performance:'run_cpu_001 / unchanged logs and held-out test results',change:'LOC, 1845 / modern: Esri and imagery contributors / visual guide only',sources:'Project sources and methods'};
+const credits={fort:'LOC, 1845 / modern: Esri and imagery contributors / visual guide only',worlds:'Historical: LOC, 1845 / Modern: Esri, Vantor, Earthstar Geographics, GIS User Community',ground:'Historical: LOC / Modern: NYC OTI, 2024',method:'Teaching illustration / not research output',align:'Existing affine and LOOCV outputs',areas:'LOC, 1845 / reviewed manual masks',learning:'Illustration / actual run_cpu_001 configuration',predictions:'run_cpu_001 / native region pixels',performance:'run_cpu_001 / unchanged logs and held-out test results',change:'LOC, 1845 / modern: Esri and imagery contributors / visual guide only',clipseg:'clipseg_zeroshot_001 / native R04 pixels',sources:'Project sources and methods'};
 const panes=chapters.map((chapter,index)=>{const wrapper=chapter.querySelector('.scene'),pane=wrapper.querySelector('.scene-inner'),heading=pane.querySelector(':scope > h2');const title=heading?.textContent||({fort:'A fort on the map',change:'Results and limits',sources:'Sources and methods'}[chapter.id]);heading?.remove();pane.classList.add('stage-pane');pane.dataset.chapter=chapter.id;const media=document.createElement('div');media.className='pane-media';for(const node of [...pane.children])if(node.matches('figure,.rough-frame,#point-panel,.visual-frame,.sources-intro'))media.append(node);pane.replaceChildren(media);const credit=document.createElement('div');credit.className='stage-credit';credit.textContent=credits[chapter.id];pane.append(credit);const mobileHead=document.createElement('div');mobileHead.className='mobile-stage-heading';mobileHead.innerHTML=`<h2>${title}</h2><span>${index?String(index).padStart(2,'0')+' / '+String(chapters.length-1).padStart(2,'0'):''}</span>`;if(index)pane.append(mobileHead);return {chapter,wrapper,pane,title};});
 chapters.forEach(c=>flow.append(c));main.append(stage,flow);
 let activeChapter=-1,scrollQueued=false,lastGcpStep='';const desktopMedia=matchMedia('(min-width: 801px)');
@@ -80,12 +80,40 @@ const clamp=v=>Math.max(0,Math.min(1,v));
 let harborProgress=0;
 function resizeHarbor(){const frame=document.querySelector('.rough-frame');if(!frame.clientWidth||!frame.clientHeight)return;const ratio=frame.clientWidth/frame.clientHeight,sw=1284,sh=1570;let width=sw,height=sw/ratio;if(height>sh){height=sh;width=sh*ratio;}const x=(sw-width)/2,y=(sh-height)/2;const svg=frame.querySelector('svg');svg.setAttribute('viewBox',`${x} ${y} ${width} ${height}`);svg.dataset.viewport=JSON.stringify({x,y,width,height});const mask=document.querySelector('#harbor-reveal-mask');mask.setAttribute('x',x);mask.setAttribute('width',width);mask.setAttribute('y',y+height*(1-harborProgress));mask.setAttribute('height',height*harborProgress);}
 function nearestStep(selector,focus){const steps=[...document.querySelectorAll(selector)];let winner=steps[0];for(const step of steps){if(step.getBoundingClientRect().top<=focus)winner=step;else break;}return winner;}
+const clipsegLabels = ['Historical chart', 'Manual labels', 'CLIPSeg prediction'];
+function revealClipseg(layer, progress = 1) {
+  for (const index of [1, 2]) {
+    const fraction = layer > index ? 1 : layer === index ? progress : 0;
+    const rect = document.querySelector(`#clipseg-layer-${index} rect`);
+    rect.setAttribute('y', 768 * (1 - fraction));
+    rect.setAttribute('height', 768 * fraction);
+  }
+  const label = clipsegLabels[progress > 0 ? layer : Math.max(0, layer - 1)];
+  document.querySelector('#clipseg-state').textContent = 'R04 / ' + label;
+  document.querySelectorAll('[data-clipseg-layer]').forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.clipsegLayer) === layer));
+  });
+}
+
+chartEvents();
+document.querySelectorAll('[data-clipseg-layer]').forEach(button => {
+  button.addEventListener('click', () => revealClipseg(Number(button.dataset.clipsegLayer)));
+});
+
 function updateScrollState(){scrollQueued=false;const focus=innerHeight*.5;let index=0;for(let i=1;i<chapters.length;i++){if(chapters[i].getBoundingClientRect().top<=focus)index=i;else break;}if(activeChapter<0)activateChapter(index);else if(index>activeChapter&&chapters[index].getBoundingClientRect().top<focus-18)activateChapter(index);else if(index<activeChapter&&chapters[activeChapter].getBoundingClientRect().top>focus+18)activateChapter(index);
 if(panes[activeChapter]?.chapter.id==='method'){const step=nearestStep('[data-method-step]',focus);if(step){setMethodMode(step.dataset.methodStep);if(step.dataset.methodStep==='formula')enterOnce(document.querySelector('#formula-view'),'affine-formula');}}methodVisible=panes[activeChapter]?.chapter.id==='method'&&methodMode==='demo';
 const worlds=document.querySelector('#worlds').getBoundingClientRect();harborProgress=clamp((focus-worlds.top)/worlds.height);resizeHarbor();document.querySelector('.rough-frame').dataset.reveal=harborProgress.toFixed(4);
 if(panes[activeChapter]?.chapter.id==='ground'){const step=nearestStep('[data-gcp-step]',focus);if(step&&step.dataset.gcpStep!==lastGcpStep){lastGcpStep=step.dataset.gcpStep;selectPoint(lastGcpStep);}enterOnce(document.querySelector('#point-panel'),'correspondence-'+selectedPoint);}
 if(panes[activeChapter]?.chapter.id==='learning'){const step=nearestStep('[data-learning-step]',focus);if(step)window.LearningMethods.show(step.dataset.learningStep);}
 if(panes[activeChapter]?.chapter.id==='align'){const step=nearestStep('[data-align-step]',focus);if(step){setAlignment(step.dataset.alignStep);if(step.dataset.alignStep==='sensitivity')enterOnce(document.querySelector('#alignment-frame'),'fort-scatter');}}
+if (desktopMedia.matches && panes[activeChapter]?.chapter.id === 'clipseg') {
+  const step = nearestStep('[data-clipseg-step]', focus);
+  const layer = ['chart', 'labels', 'prediction'].indexOf(step.dataset.clipsegStep);
+  const box = step.getBoundingClientRect();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progress = reduced ? 1 : Math.max(0, Math.min(1, (focus - box.top) / (box.height * .75)));
+  revealClipseg(layer, progress);
+}
 if(['areas','predictions','performance'].includes(panes[activeChapter]?.chapter.id)){const step=nearestStep('#'+panes[activeChapter].chapter.id+' [data-model-step]',focus);if(step)window.WaterlandUI.scroll(step,focus);}}
 function queueScroll(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateScrollState);}}
 window.addEventListener('scroll',()=>{hideTooltip();queueScroll();},{passive:true});window.addEventListener('resize',queueScroll);desktopMedia.addEventListener('change',mountStage);new ResizeObserver(()=>{resizeHarbor();stabilizeChartTypography();screenSymbols();}).observe(stageWindow);mountStage();window.HarborMotion.init();
